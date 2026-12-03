@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>臨床技能中心｜教具目錄</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#18323d;font:16px/1.6 system-ui,sans-serif}header{background:#103e4b;color:white;padding:42px max(5vw,24px)}header small{letter-spacing:.18em;color:#a4dfd8}h1{font-size:clamp(28px,5vw,44px);margin:8px 0}header p{margin:0;color:#d4e9e9}main{max-width:1250px;margin:auto;padding:24px}.stats{display:flex;gap:16px;flex-wrap:wrap}.stat{background:white;border:1px solid #dce6e8;border-radius:14px;padding:14px 24px;flex:1;min-width:120px}.stat strong{display:block;font-size:30px;color:#087c77}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}input,select,button{font:inherit;padding:12px;border:1px solid #afc4c9;border-radius:9px;background:white;color:#18323d}input{flex:1;min-width:220px}button{cursor:pointer}button:hover{background:#d9f1ee}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0b8b84;outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.item{background:white;border:1px solid #dce6e8;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}.top{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{background:#e1f3ef;color:#07665e;border-radius:20px;padding:3px 10px;font-size:13px}.num{color:#526b74;font-size:13px}h2{font-size:19px;line-height:1.4;margin:5px 0}dl{margin:0;display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:14px}dt{color:#526b74}dd{margin:0;overflow-wrap:anywhere}.note{font-size:13px;color:#526b74;border-top:1px solid #e4eaec;padding-top:8px;margin-top:auto}footer{text-align:center;color:#526b74;padding:30px;font-size:13px}.empty{padding:45px;text-align:center;background:white;border-radius:12px}#count{color:#526b74}@media print{header{background:white;color:black;padding:0}header small,header p{color:black}.controls{display:none}.item{break-inside:avoid}.grid{grid-template-columns:repeat(2,1fr)}body{background:white}}
+</style></head><body><header><small>CLINICAL SKILLS CENTER</small><h1>臨床技能中心教具目錄</h1><p>教學模型、臨床操作訓練與模擬設備查詢</p></header><main><section class="stats" aria-label="目錄統計"><div class="stat">教具品項<strong id="total"></strong></div><div class="stat">登錄數量合計<strong id="units"></strong></div><div class="stat">教學分類<strong id="categories"></strong></div></section><section class="controls" aria-label="篩選"><input id="q" type="search" placeholder="搜尋名稱、廠牌、型號、編號…" aria-label="搜尋教具"><select id="cat" aria-label="教學分類"><option value="">全部分類</option></select><select id="sort" aria-label="排序"><option value="id">編號排序</option><option value="qty">數量由多至少</option><option value="name">名稱排序</option></select><button id="reset">清除篩選</button><button id="print">列印目錄</button></section><p id="count" aria-live="polite"></p><section id="grid" class="grid" aria-label="教具清單"></section></main><footer>資料來源：臨床技能教學教材／教具一覽表（原始 PDF）｜數量為原表登錄值，非即時庫存</footer><script>
+const rows=[
+[1,"褥瘡／燙傷傷口模型",2,"具","Laerdal","VT-900","傷口照護","傷口部位"],
+[2,"導尿管置放模型",3,"具","Laerdal","375-21001","管路照護","可置換配件，男女導尿均可操作"],
+[3,"傷口縫合模型",7,"具","Life/form","LF01028U","傷口照護","可自行切割傷口"],
+[4,"氣胸訓練模型",1,"具","Laerdal","26005001","急救與氣道","全身或半身"],
+[5,"下肢穿刺模擬訓練模型",1,"具","Laerdal","262-00001","穿刺與注射"],
+[6,"脊椎穿刺模型",1,"具","Gaumard","S411","穿刺與注射"],
+[7,"氣管插管練習模型",3,"具","Laerdal","250000","急救與氣道"],
+[8,"嬰兒氣道處理訓練模型",2,"具","Laerdal","250-00250","兒科與新生兒"],
+[9,"鼻胃管置入練習模型",2,"具","Laerdal","375-10001","管路照護","可做氣切"],
+[10,"靜脈軟針置入練習模型",3,"具","Laerdal","270-00001","穿刺與注射"],
+[11,"婦科內診檢查模型（子宮頸抹片篩檢之操作）",2,"具","KOKEN","LM-050","身體檢查","詳列附加道具明細"],
+[12,"基本救命術（BLS）模型",1,"具","Laerdal","310055","急救與氣道"],
+[13,"簡易燈號成人半身 CPR 模型",2,"具","Prestan","PP-AM-100M-MS","急救與氣道"],
+[14,"半身中央及週邊靜脈導管照護模型",2,"具","Laerdal","VT-400P","管路照護"],
+[15,"皮下注射模型",2,"具","Life/form","LF01008U","穿刺與注射"],
+[16,"肌肉注射模型",2,"具","Nasco","LF01184U","穿刺與注射"],
+[17,"眼底鏡病變判讀模型",1,"具","Adam,Rouilly","AR303","身體檢查"],
+[18,"耳道病變判讀模型",1,"具","Adam,Rouilly","AR302","身體檢查"],
+[19,"Mr. Hurt Trauma Head",2,"具","Laerdal","261-02001","急救與氣道"],
+[20,"CVC 穿刺插入模擬裝置模型",1,"具","KYOTO KAGAKU","M93B","穿刺與注射"],
+[21,"半身中央靜脈訓練模型",1,"具","Laerdal","IV Torso","穿刺與注射"],
+[22,"高級心臟救命術訓練模型",1,"具","Laerdal","Megacode Kelly","急救與氣道"],
+[23,"電子式動脈採血手臂",2,"具","潗大科技","ARB-001","穿刺與注射"],
+[24,"成人呼吸音及心音聽診練習模型",1,"具","","","身體檢查"],
+[25,"嬰兒",1,"具","Laerdal","180011","兒科與新生兒","全身／1歲"],
+[26,"哽塞娃娃",1,"具","Laerdal","Baby Anne","兒科與新生兒"],
+[27,"簡易嬰兒 QCPR",2,"具","Laerdal","133-01050","兒科與新生兒"],
+[28,"新生兒急救模組",1,"具","Nasco","LF01420","兒科與新生兒"],
+[29,"5歲兒童護理假病人",1,"具","Gaumard","S150","兒科與新生兒"],
+[30,"耳朵檢查模型",1,"具","KYOTO KAGAKU","M88","身體檢查"],
+[31,"肛門指診檢查模型",1,"具","","SY-10402-PRO","身體檢查"],
+[32,"乳房觸診模型",1,"具","Gaumard／美國製","S230.40","身體檢查"],
+[33,"氣道處理模型",1,"具","Gaumard","S315","急救與氣道"],
+[34,"局部麻醉超音波穿刺訓練仿體",2,"具","3B","1019637","穿刺與注射"],
+[35,"行動訓練監護儀",2,"組","REALITi／Nasco","","監測與影像"],
+[36,"超音波影像儀",2,"台","ASUS","LU700","監測與影像"]
+];
+const by=id=>document.getElementById(id),cats=[...new Set(rows.map(r=>r[6]))];by('total').textContent=rows.length;by('units').textContent=rows.reduce((s,r)=>s+r[2],0);by('categories').textContent=cats.length;cats.forEach(c=>by('cat').add(new Option(c,c)));
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function render(){const q=by('q').value.trim().toLowerCase(),cat=by('cat').value,sort=by('sort').value;const data=rows.filter(r=>(!cat||r[6]===cat)&&q.split(/\s+/).every(w=>r.join(' ').toLowerCase().includes(w)));data.sort((a,b)=>sort==='qty'?b[2]-a[2]||a[0]-b[0]:sort==='name'?a[1].localeCompare(b[1],'zh-Hant'):a[0]-b[0]);by('count').textContent='顯示 '+data.length+' ／ '+rows.length+' 項教具';const grid=by('grid');grid.replaceChildren();if(!data.length){grid.append(el('div','找不到符合條件的教具，請調整搜尋條件。','empty'));return}for(const r of data){const card=el('article',null,'item'),top=el('div',null,'top');top.append(el('span','NO. '+String(r[0]).padStart(2,'0'),'num'),el('span',r[6],'tag'));card.append(top,el('h2',r[1]));const dl=el('dl');for(const [k,v] of [['數量',r[2]+' '+r[3]],['廠牌',r[4]||'原表未載'],['型號',r[5]||'原表未載']])dl.append(el('dt',k),el('dd',v));card.append(dl);if(r[7])card.append(el('div',r[7],'note'));grid.append(card)}}
+by('q').addEventListener('input',render);by('cat').addEventListener('change',render);by('sort').addEventListener('change',render);by('reset').onclick=()=>{by('q').value='';by('cat').value='';by('sort').value='id';render()};by('print').onclick=()=>window.print();render();
+</script></body></html>
